@@ -1,0 +1,213 @@
+{
+  "layer": "top",
+  "position": "top",
+  "output": "HDMI-A-1",
+  "height": 23,
+  "margin-top": 4,
+  "margin-left": 8,
+  "margin-right": 8,
+  "spacing": 2,
+  "fixed-center": true,
+  "reload_style_on_change": true,
+  "modules-left": [
+    "image",
+    "hyprland/workspaces",
+    "mpris",
+    "custom/cava"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "tray",
+    "cpu",
+    "memory",
+    "custom/gpu",
+    "hyprland/language",
+    "pulseaudio",
+    "network",
+    "battery",
+    "custom/control",
+    "custom/power"
+  ],
+  "image": {
+    "exec": "printf \"%s\\n%s\\n\" \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/porcelain-avatar.png\" \"ЛКМ: горячие клавиши\"",
+    "size": 15,
+    "tooltip": true,
+    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/keybinds.sh\"",
+    "on-click-right": "sh -c 'p=\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/waybar-colors.py\"; if [ -f \"$p\" ]; then python3 \"$p\"; fi'"
+  },
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "on-click": "activate",
+    "all-outputs": false,
+    "active-only": false,
+    "sort-by": "id",
+    "disable-scroll": false,
+    "persistent-workspaces": {
+      "HDMI-A-1": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "format-icons": {
+      "1": "一",
+      "2": "二",
+      "3": "三",
+      "4": "四",
+      "5": "五",
+      "6": "六",
+      "7": "七",
+      "8": "八",
+      "9": "九",
+      "10": "十",
+      "11": "十一",
+      "12": "十二",
+      "13": "十三",
+      "14": "十四",
+      "15": "十五",
+      "16": "十六",
+      "17": "十七",
+      "18": "十八",
+      "19": "十九",
+      "20": "二十",
+      "default": "・"
+    },
+    "tooltips": {
+      "default": "Рабочий стол {name}"
+    }
+  },
+  "mpris": {
+    "format": "{status_icon}  {dynamic}",
+    "format-stopped": "",
+    "dynamic-order": [
+      "title"
+    ],
+    "title-len": 28,
+    "dynamic-len": 28,
+    "status-icons": {
+      "playing": "󰏤",
+      "paused": "󰐊"
+    },
+    "tooltip-format": "{dynamic}\nЛКМ: пауза / пуск   ·   СКМ: назад   ·   ПКМ: дальше"
+  },
+  "custom/cava": {
+    "exec-if": "command -v cava && test -r \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/cava-mini.sh\" && test -r \"$HOME/.config/cava/waybar\"",
+    "exec": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/cava-mini.sh\"",
+    "format": "{}",
+    "tooltip": false
+  },
+  "clock": {
+    "format": "{:%H:%M}  <span foreground='#d7dae8' size='small'>·  {:%d.%m}</span>",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "months": "<b>{}</b>",
+        "weekdays": "<span foreground='#89b4fa'>{}</span>",
+        "today": "<b><u><span foreground='#33ccff'>{}</span></u></b>"
+      }
+    },
+    "on-click": "sh -c 'p=\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/waybar-calendar.py\"; if [ -f \"$p\" ]; then python3 \"$p\"; fi'"
+  },
+  "tray": {
+    "spacing": 5,
+    "icon-size": 11
+  },
+  "cpu": {
+    "format": " {usage}%",
+    "interval": 3,
+    "tooltip-format": "Процессор: {usage}%",
+    "on-click": "sh -c 'p=\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/waybar-menu.py\"; if [ -f \"$p\" ]; then python3 \"$p\" stats; else kitty -e btop; fi'"
+  },
+  "memory": {
+    "format": " {percentage}%",
+    "interval": 5,
+    "tooltip-format": "Память: {used:0.1f} / {total:0.1f} ГБ ({percentage}%)",
+    "on-click": "sh -c 'p=\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/waybar-menu.py\"; if [ -f \"$p\" ]; then python3 \"$p\" stats; else kitty -e btop; fi'"
+  },
+  "custom/gpu": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/gpu-load.py\"",
+    "return-type": "json",
+    "format": "󰢮 {}",
+    "interval": 5,
+    "on-click": "sh -c 'p=\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/waybar-menu.py\"; if [ -f \"$p\" ]; then python3 \"$p\" stats; else kitty -e btop; fi'"
+  },
+  "hyprland/language": {
+    "format": "{shortDescription}",
+    "format-en": "EN",
+    "format-ru": "RU",
+    "format-uk": "UA",
+    "tooltip-format": "Раскладка: {long}\nПереключение: Alt+Shift"
+  },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-bluetooth": "󰋋  {volume}%",
+    "format-muted": "󰝟  {volume}%",
+    "format-bluetooth-muted": "󰝟  {volume}%",
+    "format-icons": {
+      "headphone": "󰋋",
+      "headset": "󰋎",
+      "default": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
+      ]
+    },
+    "scroll-step": 1.0,
+    "max-volume": 100,
+    "tooltip-format": "{desc}\nКолесо: ±1% · ПКМ: выбрать устройство",
+    "on-click-right": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/porcelain-menu.py\""
+  },
+  "network": {
+    "format-wifi": "󰖩  {signalStrength}%",
+    "format-ethernet": "󰈀",
+    "format-linked": "󰖩",
+    "format-disconnected": "󰖪",
+    "format-disabled": "󰖪",
+    "tooltip-format-wifi": "{essid} · {signalStrength}%\nЛКМ: настройки · ПКМ: вкл/выкл Wi-Fi",
+    "tooltip-format-disconnected": "Сеть не подключена\nЛКМ: настройки · ПКМ: вкл/выкл Wi-Fi",
+    "on-click": "kitty --title \"Wi-Fi\" -e impala",
+    "interface": "wl*",
+    "interval": 3,
+    "tooltip-format-linked": "Wi-Fi без IP-адреса\nЛКМ: список сетей · ПКМ: переключить Wi-Fi",
+    "tooltip-format-disabled": "Wi-Fi выключен\nЛКМ: список сетей · ПКМ: переключить Wi-Fi",
+    "on-click-right": "sh -c 'if iwctl device wlan0 show | grep -q \"Powered.*on\"; then iwctl device wlan0 set-property Powered off; else iwctl device wlan0 set-property Powered on; fi'"
+  },
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-plugged": "󰂄  {capacity}%",
+    "format-full": "󰁹  {capacity}%",
+    "format-icons": [
+      "󰁺",
+      "󰁻",
+      "󰁼",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"
+    ],
+    "tooltip-format": "{capacity}% · {timeTo}"
+  },
+  "custom/control": {
+    "format": "󰒓",
+    "tooltip-format": "Центр управления",
+    "on-click": "sh -c 'p=\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/waybar-control.py\"; if [ -f \"$p\" ]; then python3 \"$p\"; else pavucontrol; fi'"
+  },
+  "custom/power": {
+    "format": "󰐥",
+    "tooltip-format": "Меню питания",
+    "on-click": "sh -c 'p=\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/waybar-menu.py\"; if [ -f \"$p\" ]; then python3 \"$p\" power; else wlogout; fi'"
+  }
+}

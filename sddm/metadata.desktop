@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Gelepa Glass
+Description=Glass login screen
+Author=gelepa
+Version=1.0
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

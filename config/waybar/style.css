@@ -1,0 +1,239 @@
+@define-color paper rgba(12, 12, 18, 0.94);
+@define-color tooltip_bg rgba(12, 12, 18, 0.97);
+@define-color surface rgba(255, 255, 255, 0.055);
+@define-color line rgba(215, 218, 232, 0.17);
+@define-color ink #d7dae8;
+@define-color muted #6b6d83;
+@define-color accent #f8f4ff;
+@define-color accent_soft alpha(@accent, 0.12);
+@define-color hover rgba(255, 255, 255, 0.08);
+@define-color blue #89b4fa;
+@define-color mauve #cba6f7;
+@define-color red #f38ba8;
+@define-color red_soft rgba(243, 139, 168, 0.12);
+@define-color amber #e0b862;
+@define-color amber_soft rgba(224, 184, 98, 0.12);
+@define-color green #8bd49c;
+@define-color green_soft rgba(139, 212, 156, 0.12);
+
+* {
+  font-family: Inter, "JetBrainsMono NF", "Symbols Nerd Font", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  min-height: 0;
+  border: none;
+  box-shadow: none;
+  text-shadow: none;
+  background-image: none;
+}
+
+window#waybar {
+  color: @ink;
+  background-color: @paper;
+  border: 1px solid @line;
+  border-radius: 8px;
+}
+
+.modules-left,
+.modules-right {
+  padding: 0 4px;
+}
+
+#image,
+#workspaces,
+#mpris,
+#custom-cava,
+#clock,
+#tray,
+#cpu,
+#memory,
+#custom-gpu,
+#language,
+#pulseaudio,
+#network,
+#battery,
+#custom-control,
+#custom-power {
+  margin: 2px 0;
+  padding: 0 5px;
+  border-radius: 8px;
+}
+
+#custom-control {
+  background-color: @accent_soft;
+  color: @accent;
+}
+
+#cpu,
+#memory,
+#custom-gpu,
+#network,
+#custom-control,
+#custom-power {
+  font-family: "Symbols Nerd Font", "JetBrainsMono NF", monospace;
+  font-size: 11px;
+  min-width: 12px;
+  padding: 0 4px;
+}
+
+#image {
+  padding: 0 3px;
+}
+
+#workspaces {
+  padding: 0 1px;
+  background-color: @surface;
+}
+
+#workspaces button {
+  min-width: 15px;
+  padding: 0 2px;
+  margin: 0 1px;
+  border-radius: 4px;
+  background-color: transparent;
+  background-image: none;
+  color: @ink;
+}
+
+#workspaces button label {
+  font-family: "Noto Sans CJK JP", sans-serif;
+  font-size: 11px;
+  color: inherit;
+}
+
+#workspaces button.empty {
+  color: @muted;
+}
+
+#workspaces button:hover,
+#workspaces button:focus-visible {
+  background-color: @hover;
+  color: @ink;
+}
+
+#workspaces button.active {
+  background-color: @accent;
+  color: #0c0c12;
+}
+
+#workspaces button.urgent {
+  background-color: @red;
+  color: #0c0c12;
+}
+
+#mpris,
+#custom-cava {
+  color: @accent;
+  background-color: @accent_soft;
+}
+
+#mpris.paused {
+  color: @muted;
+  background-color: @surface;
+}
+
+#custom-cava {
+  font-family: "JetBrainsMono NF", monospace;
+  font-size: 9px;
+  padding: 0 5px;
+}
+
+#clock {
+  color: @ink;
+  background-color: @surface;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 8px;
+}
+
+#tray {
+  padding: 0 5px;
+}
+
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+
+#cpu { color: @blue; }
+#memory { color: @mauve; }
+#custom-gpu { color: @green; }
+
+#language,
+#pulseaudio,
+#network,
+#battery {
+  background-color: @surface;
+}
+
+#language {
+  color: @accent;
+  min-width: 14px;
+}
+
+#network.wifi { color: @accent; }
+#battery { color: @green; }
+
+#pulseaudio.muted,
+#network.disconnected,
+#network.disabled {
+  color: @red;
+  background-color: @red_soft;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @green;
+  background-color: @green_soft;
+}
+
+#battery.warning:not(.charging):not(.plugged) {
+  color: @amber;
+  background-color: @amber_soft;
+}
+
+#battery.critical:not(.charging):not(.plugged) {
+  color: @red;
+  background-color: @red_soft;
+}
+
+#custom-power {
+  color: @accent;
+  background-color: @accent_soft;
+}
+
+#image:hover,
+#mpris:hover,
+#clock:hover,
+#cpu:hover,
+#memory:hover,
+#custom-gpu:hover,
+#pulseaudio:hover,
+#network:hover,
+#custom-control:hover {
+  background-color: @hover;
+}
+
+#custom-power:hover {
+  background-color: @hover;
+}
+
+tooltip,
+menu {
+  background-color: @tooltip_bg;
+  color: @ink;
+  border: 1px solid @line;
+  border-radius: 10px;
+}
+
+tooltip label {
+  color: @ink;
+  padding: 3px 4px;
+}
+
+menuitem {
+  padding: 5px 9px;
+}
+
+menuitem:hover {
+  color: @accent;
+  background-color: @accent_soft;
+}

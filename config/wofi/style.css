@@ -1,0 +1,71 @@
+@define-color ink #d7dae8;
+@define-color muted #a1aabc;
+@define-color line #343c4d;
+@define-color accent #33ccff;
+
+#window {
+    background-image: none;
+    background-color: rgba(14, 14, 22, 0.93);
+    border: 1px solid @line;
+    border-radius: 16px;
+    color: @ink;
+    font-family: "JetBrains Mono", "JetBrainsMono NF", monospace;
+    font-size: 13px;
+}
+
+#outer-box {
+    background-color: transparent;
+    padding: 11px;
+}
+
+#input {
+    min-height: 20px;
+    margin: 0 0 8px;
+    padding: 7px 9px;
+    border: 1px solid @line;
+    border-radius: 9px;
+    background-image: none;
+    background-color: #191b25;
+    color: @ink;
+    caret-color: @accent;
+    box-shadow: none;
+}
+
+#input image {
+    padding-right: 5px;
+    color: @muted;
+}
+
+#input placeholder {
+    color: @muted;
+}
+
+#scroll,
+#inner-box {
+    background-color: transparent;
+}
+
+#entry {
+    min-height: 32px;
+    margin: 1px 0;
+    padding: 2px 6px;
+    border-left: 2px solid transparent;
+    border-radius: 7px;
+    background-color: transparent;
+    color: @ink;
+}
+
+#entry:selected {
+    border-left-color: @accent;
+    background-color: #142b3a;
+    color: #edf7ff;
+    outline: none;
+}
+
+#img {
+    margin: 0 8px 0 3px;
+}
+
+#text {
+    color: inherit;
+}

@@ -1,0 +1,30 @@
+font=JetBrainsMono NF 9
+output=HDMI-A-1
+anchor=top-right
+layer=overlay
+margin=35,8,0,0
+width=280
+height=120
+padding=8,12
+border-size=0
+border-radius=10
+background-color=#0c0c12e0
+text-color=#d7dae8
+progress-color=over #33ccff
+icons=0
+markup=1
+format=<b>%s</b>\n%b
+default-timeout=1000
+ignore-timeout=1
+on-button-left=dismiss
+on-button-right=dismiss --all
+
+[urgency=low]
+text-color=#8b8da3
+default-timeout=1000
+
+[urgency=critical]
+text-color=#ffffff
+border-size=1
+border-color=#f38ba8
+default-timeout=5000

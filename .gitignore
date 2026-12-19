@@ -1,0 +1,7 @@
+*.bak
+*.bak-*
+backup/
+__pycache__/
+ddc-bus.json
+events.json
+accent.json
